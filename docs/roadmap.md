@@ -12,7 +12,7 @@ English · [简体中文](roadmap.zh-CN.md)
 
 ---
 
-## Shipped Foundation (`v0.3.0–v0.3.3`)
+## Shipped Foundation (`v0.3.0–v0.3.4`)
 
 | Layer | Shipped Capabilities |
 | --- | --- |
