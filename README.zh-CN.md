@@ -387,35 +387,38 @@ python3 scripts/check-public-content.py
   <img src="https://img.shields.io/github/languages/top/VUILabsAI/Luna-Translator" alt="仓库主要语言" />
 </p>
 
-### Trendshift 官方成就
-
-Luna 在 [Trendshift 官方成就页](https://trendshift.io/repositories/379533#achievements) 获得以下排名。
-
-| 榜单 | 名次 | 首次获得 |
-|---|---:|---|
-| TypeScript 日榜 | **第 1 名** | 2026-11-29 |
-| 全语言日榜 | **第 12 名** | 2026-11-29 |
-| TypeScript 周榜 | **第 6 名** | [2026 年第 49 周](https://trendshift.io/weekly/2026/49?language=TypeScript) |
-
-下方榜单记录汇总另有时间戳的实时榜单历史最佳名次与 GitHub 主题排名。
-
-<p>
-  <a href="https://trendshift.io/repositories/379533#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/379533/daily" alt="Trendshift 官方成就：全语言日榜" width="250" /></a>
-  <a href="https://trendshift.io/repositories/379533#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/379533/weekly?language=TypeScript" alt="Trendshift 官方成就 · TypeScript 周榜第 6 名" width="250" /></a>
-</p>
-
 ### 榜单记录
 
 <!-- rankings:records:start -->
 <!-- 由 scripts/readme-badges.mjs 生成，请修改 docs/rankings.json 后重新运行 -->
 
-Trendshift 官方成就置顶。 每个榜单展示已核验的历史最佳。按名次从高到低排列，同名次优先展示全站榜，再按获得时间从新到旧。GitHub 主题按累计 Star 排序。
+#### 官方成就榜单
+
+由 [Trendshift 官方成就页](https://trendshift.io/repositories/379533#achievements) 认证并实时托管的平台成就徽章。
 
 | 名次 | 获得时间（UTC） | 徽章 | 说明 |
 |---:|---|---|---|
-| **#1** | 2026-11-29 | <a href="https://trendshift.io/repositories/379533#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/379533/daily?language=TypeScript" alt="Trendshift 官方成就 · TypeScript 日榜" width="230" /></a> | Trendshift 日榜 · TypeScript · 官方成就 |
+| **#1** | 2026-11-29 | <a href="https://trendshift.io/repositories/379533#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/379533/daily?language=TypeScript" alt="Trendshift 日榜 · TypeScript · 官方成就" width="230" /></a> | Trendshift 日榜 · TypeScript · 官方成就 |
+| **#6** | [2026 年第 49 周](https://trendshift.io/weekly/2026/49?language=TypeScript) | <a href="https://trendshift.io/repositories/379533#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/379533/weekly?language=TypeScript" alt="Trendshift 周榜 · TypeScript · 官方成就" width="230" /></a> | Trendshift 周榜 · TypeScript · 官方成就 |
+| **#12** | 2026-11-29 | <a href="https://trendshift.io/repositories/379533#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/379533/daily" alt="Trendshift 日榜 · 全语言 · 官方成就" width="230" /></a> | Trendshift 日榜 · 全语言 · 官方成就 |
+
+#### 实时热度榜单
+
+Trendshift 与 GitHub Trending 日榜 / 周榜已核验的实时快照历史最佳（按名次从高到低排列，同名次优先展示全语言榜，再按获得时间从新到旧）。
+
+| 名次 | 获得时间（UTC） | 徽章 | 说明 |
+|---:|---|---|---|
 | **#1** | 2026-12-13 00:30:10 | <a href="https://trendshift.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/trendshift-daily-all-1-dark.svg" /><img src="docs/assets/badges/rankings/trendshift-daily-all-1.svg" alt="Trendshift daily · all languages #1" width="255" height="44" /></picture></a> | Trendshift 日榜 · 全语言 |
 | **#1** | 2026-12-14 00:35:14 | <a href="https://trendshift.io/weekly?language=TypeScript"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/trendshift-weekly-typescript-1-dark.svg" /><img src="docs/assets/badges/rankings/trendshift-weekly-typescript-1.svg" alt="Trendshift weekly · TypeScript #1" width="255" height="44" /></picture></a> | Trendshift 周榜 · TypeScript |
+| **#1** | 2026-11-27 01:33:34 | <a href="https://trendshift.io/?language=TypeScript"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/trendshift-daily-typescript-1-dark.svg" /><img src="docs/assets/badges/rankings/trendshift-daily-typescript-1.svg" alt="Trendshift daily · TypeScript #1" width="255" height="44" /></picture></a> | Trendshift 日榜 · TypeScript |
+| **#4** | 2026-11-30 05:35:15 | <a href="https://trendshift.io/weekly"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/trendshift-weekly-all-4-dark.svg" /><img src="docs/assets/badges/rankings/trendshift-weekly-all-4.svg" alt="Trendshift weekly · all languages #4" width="255" height="44" /></picture></a> | Trendshift 周榜 · 全语言 |
+
+#### 主题榜单
+
+GitHub Topics 各同声传译相关主题按累计 Star 排序的已核验历史最佳。
+
+| 名次 | 获得时间（UTC） | 徽章 | 说明 |
+|---:|---|---|---|
 | **#1** | 2026-12-10 04:46:11 | <a href="https://github.com/topics/ai-translator?o=desc&amp;s=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/topic-stars-ai-translator-1-zh-dark.svg" /><img src="docs/assets/badges/rankings/topic-stars-ai-translator-1-zh.svg" alt="#1 Repository Of AI 翻译器 · GitHub 主题榜 · 按 Star 排序" width="255" height="60" /></picture></a> | GitHub 主题 · ai-translator |
 | **#1** | 2026-12-09 18:30:56 | <a href="https://github.com/topics/voice-translator?o=desc&amp;s=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/topic-stars-voice-translator-1-zh-dark.svg" /><img src="docs/assets/badges/rankings/topic-stars-voice-translator-1-zh.svg" alt="#1 Repository Of 语音翻译器 · GitHub 主题榜 · 按 Star 排序" width="255" height="60" /></picture></a> | GitHub 主题 · voice-translator |
 | **#1** | 2026-12-09 18:30:50 | <a href="https://github.com/topics/simultaneous-interpreting?o=desc&amp;s=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/topic-stars-simultaneous-interpreting-1-zh-dark.svg" /><img src="docs/assets/badges/rankings/topic-stars-simultaneous-interpreting-1-zh.svg" alt="#1 Repository Of 同声传译 · GitHub 主题榜 · 按 Star 排序" width="255" height="60" /></picture></a> | GitHub 主题 · simultaneous-interpreting |
@@ -434,7 +437,6 @@ Trendshift 官方成就置顶。 每个榜单展示已核验的历史最佳。�
 | **#1** | 2026-11-26 08:45:54 | <a href="https://github.com/topics/speech-to-speech-translation?o=desc&amp;s=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/topic-stars-speech-to-speech-translation-1-zh-dark.svg" /><img src="docs/assets/badges/rankings/topic-stars-speech-to-speech-translation-1-zh.svg" alt="#1 Repository Of 语音到语音翻译 · GitHub 主题榜 · 按 Star 排序" width="255" height="60" /></picture></a> | GitHub 主题 · speech-to-speech-translation |
 | **#2** | 2026-12-06 14:37:45 | <a href="https://github.com/topics/realtime-translator?o=desc&amp;s=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/topic-stars-realtime-translator-2-zh-dark.svg" /><img src="docs/assets/badges/rankings/topic-stars-realtime-translator-2-zh.svg" alt="#2 Repository Of 实时翻译器 · GitHub 主题榜 · 按 Star 排序" width="255" height="44" /></picture></a> | GitHub 主题 · realtime-translator |
 | **#2** | 2026-12-06 14:35:55 | <a href="https://github.com/topics/bilingual-subtitles?o=desc&amp;s=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/topic-stars-bilingual-subtitles-2-zh-dark.svg" /><img src="docs/assets/badges/rankings/topic-stars-bilingual-subtitles-2-zh.svg" alt="#2 Repository Of 双语字幕 · GitHub 主题榜 · 按 Star 排序" width="255" height="44" /></picture></a> | GitHub 主题 · bilingual-subtitles |
-| **#4** | 2026-11-30 05:35:15 | <a href="https://trendshift.io/weekly"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/trendshift-weekly-all-4-dark.svg" /><img src="docs/assets/badges/rankings/trendshift-weekly-all-4.svg" alt="Trendshift weekly · all languages #4" width="255" height="44" /></picture></a> | Trendshift 周榜 · 全语言 |
 | **#5** | 2026-11-29 00:05:44 | <a href="https://github.com/topics/speech-translation?o=desc&amp;s=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/topic-stars-speech-translation-5-zh-dark.svg" /><img src="docs/assets/badges/rankings/topic-stars-speech-translation-5-zh.svg" alt="#5 Repository Of 语音翻译 · GitHub 主题榜 · 按 Star 排序" width="255" height="44" /></picture></a> | GitHub 主题 · speech-translation |
 | **#13** | 2026-12-09 18:30:56 | <a href="https://github.com/topics/voice-cloning?o=desc&amp;s=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/rankings/topic-stars-voice-cloning-13-zh-dark.svg" /><img src="docs/assets/badges/rankings/topic-stars-voice-cloning-13-zh.svg" alt="#13 Repository Of 声音克隆 · GitHub 主题榜 · 按 Star 排序" width="255" height="44" /></picture></a> | GitHub 主题 · voice-cloning |
 

@@ -2,7 +2,35 @@
   "repo": "VUILabsAI/Luna-Translator",
   "trendshift": {
     "repositoryId": 379533,
-    "officialDailyTypeScriptDate": "2026-11-29"
+    "officialDailyTypeScriptDate": "2026-11-29",
+    "officialAchievements": [
+      {
+        "period": "daily",
+        "scope": "TypeScript",
+        "rank": 1,
+        "date": "2026-11-29"
+      },
+      {
+        "period": "weekly",
+        "scope": "TypeScript",
+        "rank": 6,
+        "date": "2026-W49",
+        "url": "https://trendshift.io/weekly/2026/49?language=TypeScript",
+        "label": {
+          "zh": "2026 年第 49 周",
+          "en": "Week 49, 2026",
+          "ja": "2026 年第 49 週",
+          "ko": "2026년 49주차",
+          "de": "Kalenderwoche 49, 2026"
+        }
+      },
+      {
+        "period": "daily",
+        "scope": "all",
+        "rank": 12,
+        "date": "2026-11-29"
+      }
+    ]
   },
   "trendingLanguages": [
     "TypeScript"
