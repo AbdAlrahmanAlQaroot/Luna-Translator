@@ -102,7 +102,29 @@ To ensure apples-to-apples, auditable comparisons across providers:
 
 > **Status:** Framework live — community submissions are now open! Submit a verifiable artifact bundle via PR under `benchmarks/results/YYYY-MM-DD-<track>-<tag>/` or file the [Model Benchmark Form](https://github.com/VUILabsAI/Luna-Translator/issues/new?template=model_benchmark.yml) linking your data artifacts.
 
+The September–October 2026 tests compare Luna Translator (LunaLT) with other systems. These historical results are separate from the verified leaderboard. Quality scores use raw XCOMET-XXL and reference-based MetricX-24 Hybrid XXL v2p6.
+
 ### Track 1: Google FLEURS (Multilingual Parallel Speech)
+
+#### Historical results · FLEURS test split
+
+| Direction | Model | Quality samples | xCOMET ↑ | MetricX-24 ↓ | LAAL (s) ↓ |
+|---|---|---:|---:|---:|---:|
+| zh → en | LunaLT | 945 | 0.9068 | 2.35 | **1.57** |
+| zh → en | Qwen3.8-LiveTranslate-Flash-Realtime | 945 | **0.9169** | 2.41 | 2.72 |
+| zh → en | Gemini 3.5 Live Translate (Preview) | 944 | 0.7956 | 5.17 | 2.73 |
+| zh → en | Hy-SimulMT (Interleave) | 945 | 0.9112 | **2.29** | 2.05 |
+| en → zh | LunaLT | 646 | **0.8819** | **2.38** | **1.62** |
+| en → zh | Qwen3.8-LiveTranslate-Flash-Realtime | 647 | 0.8730 | 2.74 | 2.53 |
+| en → zh | Gemini 3.5 Live Translate (Preview) | 646 | 0.7934 | 3.94 | 2.71 |
+| en → zh | Hy-SimulMT (Interleave) | 646 | 0.8134 | 3.64 | 2.36 |
+| 15-direction mean | LunaLT | 2,250 | **0.8699** | **2.75** | **1.61** |
+| 15-direction mean | Qwen3.8-LiveTranslate-Flash-Realtime | 2,250 | 0.8686 | 3.20 | 2.62 |
+| 15-direction mean | Gemini 3.5 Live Translate (Preview) | 2,250 | 0.7629 | 5.17 | 2.77 |
+
+For ZH ↔ EN quality, LunaLT and Hy-SimulMT received audio locally at 4× speed. Separate real-time LAAL runs covered 150 ZH → EN clips and 145 EN → ZH clips. The multilingual mean weights 15 real-time directions equally, with 150 clips each (ZH and EN into DE, ES, FR, IT, PT and RU, plus ES, FR and PT into ZH).
+
+#### Community baselines and open submissions
 
 | Provider | Model / Config | Subset & Lang Pair | TTFT (P50/P90) | TTFA (P50/P90) | xCOMET (↑) | MetricX-24 (↓) | Artifacts & Report |
 |---|---|---|---|---|---|---|---|
@@ -112,6 +134,27 @@ To ensure apples-to-apples, auditable comparisons across providers:
 | **Qwen LiveTranslate** | `qwen3.5-livetranslate-flash-realtime` | `fleurs-test` (`zh → en`, `en → zh`) | *Pending* | *Pending* | *Pending* | *Pending* | [Submit →](https://github.com/VUILabsAI/Luna-Translator/issues/new?template=model_benchmark.yml) |
 
 ### Track 2: RealSI (3–7 Min Continuous Simultaneous Interpreting)
+
+#### Historical results · RealSI talks
+
+Each direction covers 10 talks. We averaged xCOMET scores across talks and measured LAAL from text arrival times at the client. Hy-SimulMT ran locally. The other systems used public APIs.
+
+| Direction | Model | Quality samples | xCOMET ↑ | MetricX-24 ↓ | LAAL (s) ↓ |
+|---|---|---:|---:|---:|---:|
+| zh → en | LunaLT | 10 | 0.8988 | **2.94** | **2.07** |
+| zh → en | Qwen3.8-LiveTranslate-Flash-Realtime | 10 | **0.9130** | 3.46 | 10.15 |
+| zh → en | Doubao SI 2.0 | 10 | 0.8584 | 4.60 | 3.56 |
+| zh → en | Gemini 3.5 Live Translate (Preview) | 10 | 0.8269 | 7.12 | 2.94 |
+| zh → en | GPT-Realtime-Translate | 10 | 0.8445 | 4.62 | 4.28 |
+| zh → en | Hy-SimulMT (Interleave) | 10 | 0.8655 | 5.40 | 2.21 |
+| en → zh | LunaLT | 10 | 0.8141 | 2.47 | **1.87** |
+| en → zh | Qwen3.8-LiveTranslate-Flash-Realtime | 10 | **0.8302** | **2.44** | 5.50 |
+| en → zh | Doubao SI 2.0 | 10 | 0.8179 | 3.07 | 3.50 |
+| en → zh | Gemini 3.5 Live Translate (Preview) | 10 | 0.7686 | 3.90 | 2.61 |
+| en → zh | GPT-Realtime-Translate | 10 | 0.6723 | 3.97 | 5.20 |
+| en → zh | Hy-SimulMT (Interleave) | 10 | 0.7840 | 3.58 | 2.21 |
+
+#### Community baselines and open submissions
 
 | Provider | Model / Config | Split & Direction | StreamLAAL / TTFT | TTFA | xCOMET (↑) | MetricX-24 (↓) | Cost / Min | Artifacts & Report |
 |---|---|---|---|---|---|---|---|---|
@@ -125,6 +168,17 @@ To ensure apples-to-apples, auditable comparisons across providers:
 | Provider | Model / Config | Clip & Lang Pair | Input → Output Audio | Key Observations | Source |
 |---|---|---|---|---|---|
 | **Luna Public API (v3)** | Mainland China v3 (`X-API-Key`) | [`solutions/classroom/sample-zh.wav`](../solutions/classroom/sample-zh.wav) (`zh → en`) | `13.81 s → 15.03 s` | Real verified end-to-end text & synthesized English speech; non-empty WAV & transcript archived | [Validation record](../solutions/classroom/validation.md#live-v3-validation) |
+
+#### Historical results · ACL 60/60 terminology (EN → ZH)
+
+The 10 talks contain 2,552 annotated term occurrences. Each glossary included 30 frequent terms and 15 distractors absent from that talk.
+
+| Model | Glossary | Hits | Term accuracy ↑ | xCOMET ↑ | Distractor matches ↓ |
+|---|---|---:|---:|---:|---:|
+| LunaLT | On | 2,368 | **92.8%** | **0.8640** | 14 |
+| LunaLT | Off | 2,192 | 85.9% | 0.8605 | 9 |
+| Hy-SimulMT-30B-A3B | Off | 2,146 | 84.1% | 0.8041 | 8 |
+| Gemini 3.5 Live Translate (Preview) | Off | 2,179 | 85.4% | 0.7571 | **7** |
 
 ---
 

@@ -102,7 +102,29 @@ Luna Translator 通过统一的 Go 流式同传中继（`/ws/translate`）支持
 
 > **当前状态：** 评测框架已上线，欢迎社区提交首批附完整过程与结果数据的横向对比！可通过 PR 提交到 `benchmarks/results/YYYY-MM-DD-<track>-<tag>/` 或填写 [模型评测表单](https://github.com/VUILabsAI/Luna-Translator/issues/new?template=model_benchmark.yml) 附数据包链接入榜。
 
+以下为 2026 年 9–10 月 Luna 同传（LunaLT）与其他系统的历史实测，未计入正式榜单。翻译质量采用 XCOMET-XXL 原始分和有参考的 MetricX-24 Hybrid XXL v2p6。
+
 ### 赛道 1：Google FLEURS（多语种平行语音）
+
+#### 历史实测 · FLEURS 测试集
+
+| 语向 | 模型 | 质量样本数 | xCOMET ↑ | MetricX-24 ↓ | LAAL（秒）↓ |
+|---|---|---:|---:|---:|---:|
+| zh → en | LunaLT | 945 | 0.9068 | 2.35 | **1.57** |
+| zh → en | Qwen3.8-LiveTranslate-Flash-Realtime | 945 | **0.9169** | 2.41 | 2.72 |
+| zh → en | Gemini 3.5 Live Translate (Preview) | 944 | 0.7956 | 5.17 | 2.73 |
+| zh → en | Hy-SimulMT (Interleave) | 945 | 0.9112 | **2.29** | 2.05 |
+| en → zh | LunaLT | 646 | **0.8819** | **2.38** | **1.62** |
+| en → zh | Qwen3.8-LiveTranslate-Flash-Realtime | 647 | 0.8730 | 2.74 | 2.53 |
+| en → zh | Gemini 3.5 Live Translate (Preview) | 646 | 0.7934 | 3.94 | 2.71 |
+| en → zh | Hy-SimulMT (Interleave) | 646 | 0.8134 | 3.64 | 2.36 |
+| 15 方向平均 | LunaLT | 2,250 | **0.8699** | **2.75** | **1.61** |
+| 15 方向平均 | Qwen3.8-LiveTranslate-Flash-Realtime | 2,250 | 0.8686 | 3.20 | 2.62 |
+| 15 方向平均 | Gemini 3.5 Live Translate (Preview) | 2,250 | 0.7629 | 5.17 | 2.77 |
+
+中英质量测试中，LunaLT 和 Hy-SimulMT 在本地以 4 倍速接收音频。LAAL 另按实时速度测量，中译英 150 条、英译中 145 条。多语种测试按实时速度推流，每个方向 150 条，15 个方向等权平均（zh、en 分别译至 de、es、fr、it、pt、ru，另含 es、fr、pt 译至 zh）。
+
+#### 社区基线与开放提交
 
 | 服务商 | 模型 / 配置 | 数据子集与语向 | TTFT（P50/P90） | TTFA（P50/P90） | xCOMET (↑) | MetricX-24 (↓) | 过程与报告 |
 |---|---|---|---|---|---|---|---|
@@ -112,6 +134,27 @@ Luna Translator 通过统一的 Go 流式同传中继（`/ws/translate`）支持
 | **百炼 Qwen LiveTranslate** | `qwen3.5-livetranslate-flash-realtime` | `fleurs-test`（`zh → en`、`en → zh`） | *待基线* | *待基线* | *待基线* | *待基线* | [提交评测 →](https://github.com/VUILabsAI/Luna-Translator/issues/new?template=model_benchmark.yml) |
 
 ### 赛道 2：RealSI（3–7 分钟连续真实同声传译）
+
+#### 历史实测 · RealSI 长讲话
+
+每个方向 10 段讲话。xCOMET 取逐篇得分的算术平均值，LAAL 按客户端收到译文的时间计算。Hy-SimulMT 在本地运行，其余系统通过 API 调用。
+
+| 语向 | 模型 | 质量样本数 | xCOMET ↑ | MetricX-24 ↓ | LAAL（秒）↓ |
+|---|---|---:|---:|---:|---:|
+| zh → en | LunaLT | 10 | 0.8988 | **2.94** | **2.07** |
+| zh → en | Qwen3.8-LiveTranslate-Flash-Realtime | 10 | **0.9130** | 3.46 | 10.15 |
+| zh → en | Doubao SI 2.0 | 10 | 0.8584 | 4.60 | 3.56 |
+| zh → en | Gemini 3.5 Live Translate (Preview) | 10 | 0.8269 | 7.12 | 2.94 |
+| zh → en | GPT-Realtime-Translate | 10 | 0.8445 | 4.62 | 4.28 |
+| zh → en | Hy-SimulMT (Interleave) | 10 | 0.8655 | 5.40 | 2.21 |
+| en → zh | LunaLT | 10 | 0.8141 | 2.47 | **1.87** |
+| en → zh | Qwen3.8-LiveTranslate-Flash-Realtime | 10 | **0.8302** | **2.44** | 5.50 |
+| en → zh | Doubao SI 2.0 | 10 | 0.8179 | 3.07 | 3.50 |
+| en → zh | Gemini 3.5 Live Translate (Preview) | 10 | 0.7686 | 3.90 | 2.61 |
+| en → zh | GPT-Realtime-Translate | 10 | 0.6723 | 3.97 | 5.20 |
+| en → zh | Hy-SimulMT (Interleave) | 10 | 0.7840 | 3.58 | 2.21 |
+
+#### 社区基线与开放提交
 
 | 服务商 | 模型 / 配置 | 分集与语向 | StreamLAAL / TTFT | TTFA | xCOMET (↑) | MetricX-24 (↓) | 每分钟成本 | 过程与报告 |
 |---|---|---|---|---|---|---|---|---|
@@ -125,6 +168,17 @@ Luna Translator 通过统一的 Go 流式同传中继（`/ws/translate`）支持
 | 服务商 | 模型 / 配置 | 样例与语向 | 原音 → 译音时长 | 关键核验结果 | 记录 |
 |---|---|---|---|---|---|
 | **Luna 公共 API（v3）** | 国内同传 v3（`X-API-Key`） | [`solutions/classroom/sample-zh.wav`](../solutions/classroom/sample-zh.wav)（`zh → en`） | `13.81 s → 15.03 s` | 真实端到端中译英译文与英文合成语音已归档，无截断 | [实测验收记录](../solutions/classroom/validation.md) |
+
+#### 历史实测 · ACL 60/60 英译中术语
+
+10 场演讲共标注 2,552 次术语。启用术语表时，每场提供 30 个高频术语和 15 个未在演讲中出现的干扰词。
+
+| 模型 | 术语表 | 命中次数 | 术语准确率 ↑ | xCOMET ↑ | 干扰词匹配次数 ↓ |
+|---|---|---:|---:|---:|---:|
+| LunaLT | 开启 | 2,368 | **92.8%** | **0.8640** | 14 |
+| LunaLT | 未使用 | 2,192 | 85.9% | 0.8605 | 9 |
+| Hy-SimulMT-30B-A3B | 未使用 | 2,146 | 84.1% | 0.8041 | 8 |
+| Gemini 3.5 Live Translate (Preview) | 未使用 | 2,179 | 85.4% | 0.7571 | **7** |
 
 ---
 
