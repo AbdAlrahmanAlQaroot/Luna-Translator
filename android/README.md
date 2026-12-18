@@ -2,6 +2,11 @@
 
 [English](README.en.md) · [仓库首页](../README.zh-CN.md)
 
+> [!IMPORTANT]
+> **只想在 Android 手机上直接开箱用同声传译（免自建后端、免配 API Key）？**  
+> 请直接下载**官方正式签名版 Android APK**：[**中国大陆版**](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [**海外国际版（Android 7.0+）**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest)（[查看官方签名证书 SHA-256 指纹](../README.zh-CN.md#官方-android-apk-签名校验)），或直接打开官方网页版。  
+> 官方客户端连接 VUI Labs 托管服务并包含闭源商业组件，并非从本开源仓库构建。
+
 基于 Kotlin 2.2、Jetpack Compose (Material 3) 与原生 `AudioRecord` / `AudioTrack` 构建的 Android（8.0+ / API 26+）自托管同传客户端。复用产品 Android 端核心纯 Kotlin 音频引擎（`Pcm16`、`FrameAssembler`、`LinearResampler`、`BoundedChunkQueue`、`RecoveringPcmWriter`、`AudioFocusPolicy`、`AudioStateMachine`、`PlaybackClock`、`PlaybackRate`、`MicrophoneServiceLifecycle`），移除全部商业账号、RTC 与自动更新依赖。
 
 ## 支持能力
@@ -10,16 +15,15 @@
 - **多提供方支持**：支持 `Simulation`（模拟体验，免麦克风权限与模型 Key）、**OpenAI Realtime (BYOK)**、**Luna** 与 **Qwen LiveTranslate**。
 - **原生低延迟音频管线**：`AudioRecord` 优先原生 16 kHz 采集，设备不支持时自动通过有状态 `LinearResampler` 从 48/44.1 kHz 连续重采样至 16 kHz PCM16LE；`AudioTrack` 搭配有界队列 `BoundedChunkQueue` 与断流恢复 `RecoveringPcmWriter` 播放译音，并配备 Android 14+ 合规的 `FOREGROUND_SERVICE_MICROPHONE` 前台服务。
 
-## 预编译 APK
+## 开发者 Debug APK（仅限自托管联调）
 
-客户端构建工作流加入之后发布的 Release 会附带以下文件（v0.3.0 起包含该客户端的旧版本，可由维护者通过该工作流的手动运行补传）：
+为避免普通用户误下需要自建后端和自备 API Key 的社区调试包，公开的 GitHub Releases **不再附带预编译 `debug.apk`**。
 
-- `Luna-Translator-Community-Android-<tag>-debug.apk`
-- `CLIENT-SHA256SUMS.txt`（Android 与 macOS 客户端产物的校验和）
+需要测试自托管 Android 社区版的开发者可以通过以下两种方式获取：
+1. 本地通过 Gradle 从源码构建（`./gradlew assembleDebug`，见下方命令）；或
+2. 登录 GitHub 后，从 [`Client release builds`](https://github.com/VUILabsAI/Luna-Translator/actions/workflows/client-builds.yml) 工作流运行记录中下载 `android-apk` 构件（保留 30 天自动过期）。
 
-安装前请先校验（Linux：`sha256sum --ignore-missing -c CLIENT-SHA256SUMS.txt`；macOS：`grep Android CLIENT-SHA256SUMS.txt | shasum -a 256 -c -`，因为 macOS 13–15 自带的 `shasum` 不支持 `--ignore-missing`）。
-
-该 APK 使用 **Debug 签名**，仅用于测试：可通过 `adb install` 或允许“安装未知来源应用”安装，不是应用商店正式包。每次 CI 构建都使用运行器临时生成的 Debug 密钥签名，因此不同 Release 的构建**无法互相覆盖升级**：请先卸载旧版本（本地设置会丢失）。
+CI 构建的社区 APK 仅使用运行器临时生成的 **Debug 密钥签名**，不同构建之间无法互相覆盖升级；安装新构建前请先卸载旧版本。
 
 ## 构建与运行（Android Studio / 命令行）
 

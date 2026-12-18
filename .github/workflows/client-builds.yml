@@ -73,6 +73,7 @@ jobs:
         with:
           name: android-apk
           path: dist/*.apk
+          retention-days: 30
           if-no-files-found: error
 
   macos:
@@ -126,10 +127,6 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: android-apk
-          path: assets
-      - uses: actions/download-artifact@v4
-        with:
           name: macos-universal
           path: assets
       - name: Generate checksums
@@ -137,12 +134,10 @@ jobs:
         run: |
           set -euo pipefail
           ls -l
-          apk="Luna-Translator-Community-Android-${TAG}-debug.apk"
           tgz="Luna-Translator-Community-macOS-${TAG}-universal.tar.gz"
-          [[ -f "$apk" && -f "$tgz" ]] || { echo "::error::Expected assets are missing"; exit 1; }
-          [[ "$(find . -maxdepth 1 -type f -name 'Luna-Translator-Community-Android-*-debug.apk' | wc -l)" -eq 1 ]] || { echo "::error::Expected exactly one APK"; exit 1; }
+          [[ -f "$tgz" ]] || { echo "::error::Expected macOS archive is missing"; exit 1; }
           [[ "$(find . -maxdepth 1 -type f -name 'Luna-Translator-Community-macOS-*-universal.tar.gz' | wc -l)" -eq 1 ]] || { echo "::error::Expected exactly one macOS archive"; exit 1; }
-          sha256sum -- "$apk" "$tgz" > CLIENT-SHA256SUMS.txt
+          sha256sum -- "$tgz" > CLIENT-SHA256SUMS.txt
           sha256sum --strict -c CLIENT-SHA256SUMS.txt
       - name: Upload to release
         env:
@@ -159,8 +154,9 @@ jobs:
           [[ "$current" == "$SHA" ]] || { echo "::error::$TAG now points to ${current:-nothing}, but the clients were built from $SHA"; exit 1; }
           args=()
           if [[ "$REPLACE" == "true" ]]; then args+=(--clobber); fi
+          # Android community debug APKs remain downloadable as GitHub Actions artifacts (`android-apk`)
+          # for developers rather than being attached to public Releases alongside end-user links.
           gh release upload "$TAG" \
-            "Luna-Translator-Community-Android-${TAG}-debug.apk" \
             "Luna-Translator-Community-macOS-${TAG}-universal.tar.gz" \
             CLIENT-SHA256SUMS.txt "${args[@]}" --repo "$GITHUB_REPOSITORY"
       - name: Summary
@@ -172,4 +168,6 @@ jobs:
             echo '```'
             cat CLIENT-SHA256SUMS.txt
             echo '```'
+            echo
+            echo "> Community Android debug APK is available as the \`android-apk\` workflow artifact (30-day retention). End users looking for the ready-to-use official signed Android app should use https://simultrans.vuilabs.ai/api/downloads/android/intl/latest."
           } >> "$GITHUB_STEP_SUMMARY"
