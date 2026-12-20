@@ -13,6 +13,7 @@ const messages: Record<string, [string, string, string, string]> = {
   '后端连接失败，请检查容器健康状态': ['Could not connect to the backend. Check the container health.', 'Verbindung zum Backend fehlgeschlagen. Bitte Containerstatus prüfen.', 'Tidak dapat terhubung ke backend. Periksa status kontainer.', 'Arka uca bağlanılamadı. Konteynerin durumunu kontrol edin.'],
   '此功能不在社区首版范围': ['This feature is not included in the community edition yet.', 'Diese Funktion ist in der Community-Edition noch nicht enthalten.', 'Fitur ini belum tersedia di Edisi Komunitas.', 'Bu özellik henüz topluluk sürümünde yok.'],
   '返回同传': ['Back to interpreting', 'Zurück zum Dolmetschen', 'Kembali ke penjurubahasaan', 'Simultane çeviriye dön'],
+  '回到实时': ['Jump to live', 'Zurück zu live', 'Kembali ke live', 'Canlıya dön'],
   '查看自动生成的密码。': ['to view the automatically generated password.', 'um das automatisch generierte Passwort anzuzeigen.', 'untuk melihat kata sandi yang dibuat secara otomatis.', 'komutunu çalıştırarak otomatik oluşturulan parolayı görün.'],
   '生成中…': ['Generating…', 'Wird erstellt…', 'Membuat…', 'Oluşturuluyor…'],
   '保存中…': ['Saving…', 'Wird gespeichert…', 'Menyimpan…', 'Kaydediliyor…'],
